@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Copy element &apos;Conexion.java&apos; to &apos;AccDatosEj3Transacciones/src/main/java/conexion&apos;&#x0D;&#x0A;- Original project: &apos;AccDatos_Ej1(SentenciaATabla)&apos;&#x0D;&#x0A;- Destination element: &apos;AccDatosEj3Transacciones/src/main/java/conexion&apos;&#x0D;&#x0A;- Original element: &apos;conexion.Conexion.java&apos;" description="Copy compilation unit" destination="=AccDatosEj3Transacciones/src\/main\/java=/optional=/true=/=/maven.pomderived=/true=/&lt;conexion" element1="/src\/main\/java=/optional=/true=/=/maven.pomderived=/true=/&lt;conexion{Conexion.java" files="0" flags="589830" folders="0" id="org.eclipse.jdt.ui.copy" policy="org.eclipse.jdt.ui.copyResources" stamp="1764118334244" units="1" version="1.0"/>
+</session>

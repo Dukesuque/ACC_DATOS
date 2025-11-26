@@ -1,0 +1,77 @@
+package utils;
+
+import java.io.BufferedReader;
+import java.io.FileNotFoundException;
+import java.io.FileReader;
+import java.io.IOException;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+import models.Asignatura;
+import models.Profesor;
+import conexion.*;
+
+public class ProfesorAsignaturaDAO {
+	
+	//Importa profesores y asignaturas desde un fichero usando transacciones
+	
+	
+	public void importarDesdeArchivo (String Archivo) {
+		
+		try(BufferedReader lector = new BufferedReader(new FileReader(Archivo))) {
+			
+			String linea; //linea que estamos leyendo
+			Profesor profe; // instacia en la cualm guardaremos el objeto
+			//lista que guarda las asignaturas que da el profesor
+			List<Asignatura> Asignaturas = new ArrayList<>(); 
+			
+			
+			while ((linea = lector.readLine()) != null) {
+				
+				linea = linea.trim(); // nos quitamos los espacios
+	
+				//if para indicar en que tipo de linea nos encontramos
+				if (linea.startsWith("Profesor")){
+					
+					//tratamos la linea de profesor
+					String [] campos = linea.split(";");
+					
+					profe = new Profesor(
+							campos[1].trim(),
+							campos[2].trim(),
+							campos[3].trim(),
+							campos[4].trim()
+							);
+							
+							
+						
+						
+					}
+					
+					else if (linea.startsWith("Asignatura")) {
+					
+					
+				}
+				
+				
+			}
+			
+			
+			
+			
+		} catch (IOException e) {
+			
+			
+			e.printStackTrace();
+		}
+		
+		
+	}
+	
+	
+	
+}

@@ -1,0 +1,138 @@
+package dao;
+
+import java.io.BufferedWriter;
+import java.io.FileWriter;
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+import conexion.Conexion;
+import modelo.Empleado;
+
+public class EmpleadoDAO {
+    
+    // ========== PARTE 1: CRUD (40%) ==========
+    
+    public int crear(Empleado emp) throws SQLException {
+        String sql = "INSERT INTO empleados (nombre, apellido, salario, departamento) VALUES (?, ?, ?, ?)";
+        
+        try (Connection cn = Conexion.conectar();
+             PreparedStatement ps = cn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+            
+            ps.setString(1, emp.getNombre());
+            ps.setString(2, emp.getApellido());
+            ps.setDouble(3, emp.getSalario());
+            ps.setString(4, emp.getDepartamento());
+            ps.executeUpdate();
+            
+            ResultSet rs = ps.getGeneratedKeys();
+            if (rs.next()) {
+                return rs.getInt(1);
+            }
+        }
+        return -1;
+    }
+    
+    public List<Empleado> leerTodos() throws SQLException {
+        List<Empleado> lista = new ArrayList<>();
+        String sql = "SELECT * FROM empleados";
+        
+        try (Connection cn = Conexion.conectar();
+             Statement st = cn.createStatement();
+             ResultSet rs = st.executeQuery(sql)) {
+            
+            while (rs.next()) {
+                lista.add(new Empleado(
+                    rs.getInt("id"),
+                    rs.getString("nombre"),
+                    rs.getString("apellido"),
+                    rs.getDouble("salario"),
+                    rs.getString("departamento")
+                ));
+            }
+        }
+        return lista;
+    }
+    
+    public boolean actualizar(Empleado emp) throws SQLException {
+        String sql = "UPDATE empleados SET nombre=?, apellido=?, salario=?, departamento=? WHERE id=?";
+        
+        try (Connection cn = Conexion.conectar();
+             PreparedStatement ps = cn.prepareStatement(sql)) {
+            
+            ps.setString(1, emp.getNombre());
+            ps.setString(2, emp.getApellido());
+            ps.setDouble(3, emp.getSalario());
+            ps.setString(4, emp.getDepartamento());
+            ps.setInt(5, emp.getId());
+            
+            return ps.executeUpdate() > 0;
+        }
+    }
+    
+    public boolean eliminar(int id) throws SQLException {
+        String sql = "DELETE FROM empleados WHERE id=?";
+        
+        try (Connection cn = Conexion.conectar();
+             PreparedStatement ps = cn.prepareStatement(sql)) {
+            
+            ps.setInt(1, id);
+            return ps.executeUpdate() > 0;
+        }
+    }
+    
+    // ========== PARTE 2: EXPORTAR A CSV (30%) ==========
+    
+    public void exportarCSV(String archivo) throws Exception {
+        List<Empleado> empleados = leerTodos();
+        
+        try (BufferedWriter bw = new BufferedWriter(new FileWriter(archivo))) {
+            // Cabecera
+            bw.write("id;nombre;apellido;salario;departamento");
+            bw.newLine();
+            
+            // Datos
+            for (Empleado emp : empleados) {
+                bw.write(String.format("%d;%s;%s;%.2f;%s", 
+                    emp.getId(), emp.getNombre(), emp.getApellido(), 
+                    emp.getSalario(), emp.getDepartamento()));
+                bw.newLine();
+            }
+        }
+        System.out.println("✓ Exportado: " + archivo);
+    }
+    
+    // ========== PARTE 3: BATCH PROCESSING (15%) ==========
+    
+    public int aumentarSalarioDepartamento(String departamento, double porcentaje) throws SQLException {
+        String sql = "UPDATE empleados SET salario = salario * ? WHERE departamento = ?";
+        
+        try (Connection cn = Conexion.conectar();
+             PreparedStatement ps = cn.prepareStatement(sql)) {
+            
+            double multiplicador = 1 + (porcentaje / 100);
+            
+            ps.setDouble(1, multiplicador);
+            ps.setString(2, departamento);
+            ps.addBatch();
+            
+            int[] resultados = ps.executeBatch();
+            return resultados.length;
+        }
+    }
+    
+    // ========== PARTE 4: PROCEDIMIENTO ALMACENADO (15%) ==========
+    
+    public void actualizarSalarioProcedure(int id, double incremento) throws SQLException {
+        String sql = "{CALL actualizar_salario(?, ?)}";
+        
+        try (Connection cn = Conexion.conectar();
+             CallableStatement cs = cn.prepareCall(sql)) {
+            
+            cs.setInt(1, id);
+            cs.setDouble(2, incremento);
+            cs.execute();
+            
+            System.out.println("✓ Procedimiento ejecutado");
+        }
+    }
+}

@@ -1,0 +1,16 @@
+package myApp;
+
+import java.sql.Connection;
+
+import conexion.Conexion;
+
+public class Main {
+
+	public static void main(String[] args) {
+		
+		Connection cn = Conexion.conectar();
+		
+		
+	}
+
+}

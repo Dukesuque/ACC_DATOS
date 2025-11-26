@@ -1,0 +1,35 @@
+package myApp;
+import java.io.BufferedWriter;
+import java.io.FileWriter;
+import java.sql.Connection;
+import java.sql.ResultSet;
+import java.sql.ResultSetMetaData;
+import java.sql.Statement;
+
+
+import conexion.Conexion;
+
+public class Main {
+
+	public static void main(String[] args) {
+
+	}
+
+	public static void TablaaTxt(String Tabla) {
+
+        Connection conexion = new Conexion().conectar();
+		
+		
+		try(Statement st = Conexion.createStatement();
+				
+				) {
+			
+			
+		} catch (Exception e) {
+			// TODO: handle exception
+		}
+		
+		
+	}
+
+}

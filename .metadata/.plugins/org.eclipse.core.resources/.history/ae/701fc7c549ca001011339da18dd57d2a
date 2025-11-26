@@ -1,0 +1,48 @@
+package myApp;
+
+import java.io.BufferedWriter;
+import java.io.FileWriter;
+import java.sql.Connection;
+import java.sql.ResultSet;
+import java.sql.ResultSetMetaData;
+import java.sql.Statement;
+
+import conexion.Conexion;
+
+public class Main {
+
+	public static void main(String[] args) {
+
+	}
+
+	public static void TablaaTxt(String tabla) {
+
+		Connection conexion = new Conexion().conectar();
+
+		try (Statement st = conexion.createStatement();
+				ResultSet datos = st.executeQuery("SELECT * FROM " + tabla);
+				BufferedWriter escritorArchivo = new BufferedWriter(new FileWriter(tabla + ".txt"))) {
+
+			ResultSetMetaData columnas = datos.getMetaData();
+			int nColumnas = columnas.getColumnCount();
+
+			while (datos.next()) {
+				for (int i = 1; i <= nColumnas; i++) {
+
+					escritorArchivo.write(datos.getString(i));
+
+					if (i < nColumnas)
+						escritorArchivo.write("\t");
+
+				}
+				escritorArchivo.newLine();
+			}
+			System.out.println("archivo ha sido creado y su nombre es: " + tabla + ".txt");
+			
+		} catch (Exception e) {
+            e.printStackTrace();
+		}
+
+	}
+
+}

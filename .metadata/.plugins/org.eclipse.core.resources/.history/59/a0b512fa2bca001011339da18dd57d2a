@@ -1,0 +1,27 @@
+package myApp;
+
+import java.sql.Connection;
+
+import com.mysql.cj.xdevapi.Statement;
+
+import conexion.Conexion;
+
+public class Main {
+
+	public static void main(String[] args) {
+
+	}
+
+	public static void TablaaTxt(String Tabla) {
+
+		try(Statement st = Conexion.createStatement) {
+			
+			
+		} catch (Exception e) {
+			// TODO: handle exception
+		}
+		
+		
+	}
+
+}

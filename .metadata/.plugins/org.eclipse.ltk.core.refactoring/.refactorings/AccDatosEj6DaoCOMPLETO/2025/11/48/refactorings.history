@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Copy 4 packages to &apos;AccDatosEj6DaoDef/src/main/java&apos;&#x0D;&#x0A;- Original project: &apos;AccDatosEj6DaoCOMPLETO&apos;&#x0D;&#x0A;- Destination element: &apos;AccDatosEj6DaoDef/src/main/java&apos;&#x0D;&#x0A;- Original elements:&#x0D;&#x0A;     AccDatosEj6DaoCOMPLETO/src.main.java.config&#x0D;&#x0A;     AccDatosEj6DaoCOMPLETO/src.main.java.model&#x0D;&#x0A;     AccDatosEj6DaoCOMPLETO/src.main.java.main&#x0D;&#x0A;     AccDatosEj6DaoCOMPLETO/src.main.java.DAO" description="Copy packages" destination="=AccDatosEj6DaoDef/src\/main\/java=/optional=/true=/=/maven.pomderived=/true=/" element1="/&lt;src.main.java.config" element2="/&lt;src.main.java.model" element3="/&lt;src.main.java.main" element4="/&lt;src.main.java.DAO" flags="589830" fragments="4" id="org.eclipse.jdt.ui.copy" policy="org.eclipse.jdt.ui.copyPackages" stamp="1764124572999" version="1.0"/>
+</session>
