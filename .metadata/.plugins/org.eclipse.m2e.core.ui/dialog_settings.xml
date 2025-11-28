@@ -43,6 +43,8 @@
 	</section>
 	<section name="MavenProjectWizardArtifactPage">
 		<list key="groupId">
+			<item value="412341243"/>
+			<item value="123123213"/>
 			<item value="12312312"/>
 			<item value="2131231"/>
 			<item value="1312"/>
@@ -50,6 +52,8 @@
 		<list key="name">
 		</list>
 		<list key="artifactId">
+			<item value="TOCHOPECHUKATODO"/>
+			<item value="AccDatosEj6DaoDef"/>
 			<item value="AccDatosEj6DaoCOMPLETO"/>
 			<item value="AccDatosEj3Transacciones"/>
 		</list>
